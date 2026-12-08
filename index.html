@@ -1,0 +1,149 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ff7a1a"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Férias do Guilherme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+/* VOICE everyday
+   IDEA um cartão de férias de praia: a temporada inteira de dez a fev, um quadradinho por dia
+   PICTURE grade de 87 dias x 3 hábitos (leitura, teclado, academia), cada dia marcado vira cor
+   COLOUR fundo branco, tinta azul-marinho, laranja sol (domina), azul mar (apoio), verde (feito)
+   TYPE Sora 800 + Inter
+   LAYOUT laptop: título + números à direita, grade larga embaixo, depois hoje | tarefas | livros; celular empilha */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a2c);--ink:light-dark(#13294b,#eef3fb);--mut:light-dark(#5b6b84,#9fb0c8);--sol:#ff7a1a;--mar:light-dark(#1f7fd6,#5fb0ff);--ok:light-dark(#1d9a5b,#3ccf86);--cel:light-dark(#eef2f7,#1c2a40);--line:light-dark(#dbe3ee,#2a3b55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1340px;margin:0 auto}
+.top{background:var(--sol);color:#1b1206;max-width:none}
+.top .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
+h1{font:800 clamp(32px,5vw,52px)/1.05 Sora,sans-serif;letter-spacing:-.02em;margin:0}
+.sub{margin:6px 0 0;font-size:16px}
+.nums{display:flex;gap:28px;flex-wrap:wrap}
+.num b{display:block;font:800 clamp(28px,4vw,40px)/1 Sora,sans-serif;white-space:nowrap}
+.num span{font-size:13px}
+h2{font:700 22px/1.2 Sora,sans-serif;margin:0 0 12px}
+.grid{display:grid;gap:3px;grid-template-columns:76px repeat(var(--n),minmax(0,1fr));align-items:center}
+.grid .lab{font-size:13px;color:var(--mut);white-space:nowrap}
+.cell{aspect-ratio:1/1.6;border-radius:3px;background:var(--cel);border:0;padding:0;cursor:pointer}
+.cell.on{background:var(--ok)}.cell.hoje{outline:2px solid var(--sol);outline-offset:1px}.cell.fut{opacity:.45;cursor:default}
+.meses{display:grid;grid-template-columns:76px repeat(var(--n),minmax(0,1fr));font-size:13px;color:var(--mut);margin-top:4px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1240px;margin:0 auto}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px}
+.hab{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;border:1px solid var(--line);margin-bottom:10px;width:100%;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:56px}
+.hab.on{background:color-mix(in srgb,var(--ok) 16%,transparent);border-color:var(--ok)}
+.hab i{width:26px;height:26px;border-radius:50%;border:2px solid var(--mut);flex:none;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff}
+.hab.on i{background:var(--ok);border-color:var(--ok)}
+.hab small{display:block;color:var(--mut);font-size:13px}
+.streak{font-size:13px;color:var(--mut)}
+ul{list-style:none;margin:0;padding:0}
+.tk{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line)}
+.tk input{width:20px;height:20px;margin-top:3px;accent-color:var(--ok)}
+.tk.ok .tt{text-decoration:line-through;color:var(--mut)}
+.dt{font-size:13px;white-space:nowrap;color:var(--mut)}.dt.late{color:var(--sol);font-weight:600}
+.tag{font-size:12px;color:var(--mar);display:block}
+.del{background:none;border:0;color:var(--mut);cursor:pointer;font-size:13px;padding:0 0 0 6px}
+form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+input[type=text],input[type=date],input[type=number]{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+form input[type=text]{flex:1 1 160px}
+button.go{font:600 15px Inter,sans-serif;padding:9px 14px;border:0;border-radius:8px;background:var(--mar);color:#fff;cursor:pointer;min-height:40px}
+.bk{padding:12px 0;border-bottom:1px solid var(--line)}
+.bk b{font-family:Sora,sans-serif}
+.bar{height:10px;border-radius:5px;background:var(--cel);margin:8px 0;overflow:hidden}.bar span{display:block;height:100%;background:var(--sol)}
+.bk .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.bk input[type=number]{width:80px}
+.cal li{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.cal b{font-family:Sora,sans-serif;white-space:nowrap}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+#st{font-size:13px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid,.meses{grid-template-columns:58px repeat(var(--n),minmax(0,1fr));gap:1px}.cell{border-radius:1px}}
+</style>
+
+</head><body>
+<header class="band top"><div class="in">
+<div><h1>Férias 2026/27</h1><p class="sub">De 04/12 a 28/02 · leitura, teclado, academia e o que falta fazer · <span id="st"></span></p></div>
+<div class="nums" id="nums"></div>
+</div></header>
+
+<section class="band"><div style="max-width:1240px;margin:0 auto">
+<h2>A temporada, um dia por quadrado</h2>
+<div class="grid" id="grade"></div><div class="meses" id="meses"></div>
+<p class="note">Toque num quadrado de um dia que já passou pra marcar ou desmarcar.</p>
+</div></section>
+
+<section class="band"><div class="cols">
+<div class="card"><h2>Hoje</h2><div id="hoje"></div></div>
+<div class="card"><h2>Afazeres</h2><ul id="tarefas"></ul>
+<form id="fT"><input type="text" id="tN" placeholder="Nova tarefa" required><input type="date" id="tD"><button class="go">Adicionar</button></form></div>
+<div class="card"><h2>Livros</h2><div id="livros"></div>
+<form id="fL"><input type="text" id="lN" placeholder="Título do livro" required><input type="number" id="lP" placeholder="Págs." min="1"><button class="go">Adicionar</button></form>
+<h2 style="margin-top:24px">Diário dos últimos dias</h2><ul class="cal" id="diario"></ul>
+<h2 style="margin-top:24px">Datas que importam</h2><ul class="cal" id="cal"></ul><h2 style="margin-top:24px">Backup</h2><button class="go" id="exp">Exportar</button> <label class="go" style="display:inline-block">Importar<input type="file" id="imp" accept=".json" hidden></label><p class="note">Os dados ficam só neste celular. Exporte de vez em quando.</p></div>
+</div></section>
+
+<script>
+{
+const H=[{k:'l',n:'Leitura',h:'15h · 20 páginas',m:'mínimo: 5 páginas'},{k:'t',n:'Teclado',h:'20h · 45 min',m:'mínimo: 10 min'},{k:'a',n:'Academia',h:'horário de sempre',m:'4x na semana'}];
+const INI=new Date(2026,11,4),FIM=new Date(2027,1,28);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const br=s=>{const d=parse(s);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hoje=new Date();hoje.setHours(0,0,0,0);const HJ=iso(hoje);
+const dias=[];for(let d=new Date(INI);d<=FIM;d.setDate(d.getDate()+1))dias.push(iso(d));
+const CAL=[['13/12','Entrar no grupo do Negotiatus'],['19/12','Grupos das competições e candidatura a vice'],['22/01','CPR: caso liberado'],['10/02','Meeting: fim das inscrições'],['28/02','Fim da rotina de férias'],['06/03','Meeting: pré-qualificatória online'],['mar/27','Volta às aulas']];
+let S={habitos:{},tarefas:[],livros:[]},ref=null,timer=null;
+const st=document.getElementById('st');
+
+function salvar(){
+  try{localStorage.setItem('ferias',JSON.stringify(S))}catch(e){}
+}
+function marcar(dia,k){const h=S.habitos[dia]||(S.habitos[dia]={});h[k]=h[k]?0:1;salvar();render()}
+function streak(k){let n=0;const d=new Date(hoje);if(!(S.habitos[iso(d)]||{})[k])d.setDate(d.getDate()-1);while(d>=INI&&(S.habitos[iso(d)]||{})[k]){n++;d.setDate(d.getDate()-1)}return n}
+
+function render(){
+  const passados=dias.filter(d=>d<=HJ);
+  const cont=k=>passados.filter(d=>(S.habitos[d]||{})[k]).length;
+  const abertas=S.tarefas.filter(t=>!t.ok).length;
+  const falta=Math.max(0,Math.round((FIM-hoje)/864e5));
+  document.getElementById('nums').innerHTML=[[falta,'dias de férias'],[cont('l'),'dias de leitura'],[cont('t'),'dias de teclado'],[abertas,'afazeres abertos']].map(([v,l])=>`<div class="num"><b>${v}</b><span>${l}</span></div>`).join('');
+  const g=document.getElementById('grade');g.style.setProperty('--n',dias.length);
+  g.innerHTML=H.map(h=>`<span class="lab">${h.n}</span>`+dias.map(d=>{const on=(S.habitos[d]||{})[h.k],fut=d>HJ;return `<button class="cell${on?' on':''}${fut?' fut':''}${d===HJ?' hoje':''}" data-d="${d}" data-k="${h.k}" ${fut?'disabled':''} aria-label="${h.n} ${br(d)}${on?' feito':''}"></button>`}).join('')).join('');
+  const m=document.getElementById('meses');m.style.setProperty('--n',dias.length);
+  m.innerHTML='<span></span>'+dias.map(d=>`<span>${d.endsWith('-01')||d===dias[0]?['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][parse(d).getMonth()]:''}</span>`).join('');
+  const hj=S.habitos[HJ]||{};
+  document.getElementById('hoje').innerHTML=(HJ>=dias[0]&&HJ<=dias[dias.length-1]?'':'<p class="note">Fora da temporada de férias.</p>')+H.map(h=>`<button class="hab${hj[h.k]?' on':''}" data-d="${HJ}" data-k="${h.k}"><i>${hj[h.k]?'✓':''}</i><span><b>${h.n}</b><small>${h.h} · ${h.m}</small></span></button>`).join('')+`<p class="streak">Sequência: leitura ${streak('l')} · teclado ${streak('t')} · academia ${streak('a')} dias</p>`;
+  const ts=[...S.tarefas].sort((a,b)=>(a.ok-b.ok)||String(a.d||'9').localeCompare(String(b.d||'9')));
+  document.getElementById('tarefas').innerHTML=ts.length?ts.map(t=>`<li class="tk${t.ok?' ok':''}"><input type="checkbox" data-t="${esc(t.id)}" ${t.ok?'checked':''} aria-label="Concluir"><span class="tt">${esc(t.t)}${t.g?`<span class="tag">${esc(t.g)}</span>`:''}</span><span class="dt${!t.ok&&t.d&&t.d<HJ?' late':''}">${t.d?br(t.d):''}<button class="del" data-x="${esc(t.id)}" aria-label="Apagar">✕</button></span></li>`).join(''):'<li class="note">Nenhum afazer ainda.</li>';
+  document.getElementById('livros').innerHTML=S.livros.length?S.livros.map(b=>{const tot=+b.total||0,at=Math.min(+b.atual||0,tot||1e9),p=tot?Math.round(at/tot*100):0,rest=Math.max(0,tot-at),porDia=falta?Math.ceil(rest/falta):rest;return `<div class="bk"><b>${esc(b.titulo)}</b>${b.autor?` <span class="dt">${esc(b.autor)}</span>`:''}<div class="bar"><span style="width:${p}%"></span></div><div class="row"><span>pág.</span><input type="number" min="0" value="${esc(at)}" data-b="${esc(b.id)}" data-f="atual" aria-label="Página atual"><span>de</span><input type="number" min="1" value="${esc(tot)}" data-b="${esc(b.id)}" data-f="total" aria-label="Total de páginas"><span>${p}%${rest?` · ${porDia} pág./dia até 28/02`:' · terminado'}</span><button class="del" data-xb="${esc(b.id)}" aria-label="Apagar livro">✕</button></div></div>`}).join(''):'<p class="note">Nenhum livro ainda.</p>';
+  const ult=passados.slice(-7).reverse();
+  document.getElementById('diario').innerHTML=ult.map(d=>{const h=S.habitos[d]||{},fez=H.filter(x=>h[x.k]).map(x=>x.n),nao=H.filter(x=>!h[x.k]).map(x=>x.n),tf=S.tarefas.filter(t=>t.feito===d).map(t=>t.t),venc=S.tarefas.filter(t=>!t.ok&&t.d===d).map(t=>t.t);return `<li><b>${br(d)}</b><span>${fez.length?'✓ '+esc(fez.join(', ')):''}${nao.length?`<span class="dt" style="display:block">não fez: ${esc(nao.join(', '))}</span>`:''}${tf.length?`<span class="tag">concluiu: ${esc(tf.join('; '))}</span>`:''}${venc.length?`<span class="dt late" style="display:block">venceu sem fazer: ${esc(venc.join('; '))}</span>`:''}</span></li>`}).join('');
+  document.getElementById('cal').innerHTML=CAL.map(([d,t])=>`<li><b>${d}</b><span>${t}</span></li>`).join('');
+}
+
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-k]');if(c&&!c.disabled){marcar(c.dataset.d,c.dataset.k);return}
+  const x=e.target.closest('[data-x]');if(x){S.tarefas=S.tarefas.filter(t=>t.id!==x.dataset.x);salvar();render();return}
+  const xb=e.target.closest('[data-xb]');if(xb){S.livros=S.livros.filter(b=>b.id!==xb.dataset.xb);salvar();render()}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.t){const k=S.tarefas.find(a=>a.id===t.dataset.t);if(k){k.ok=t.checked?1:0;k.feito=t.checked?HJ:'';salvar();render()}}
+  if(t.dataset.b){const b=S.livros.find(a=>a.id===t.dataset.b);if(b){b[t.dataset.f]=Math.max(0,+t.value||0);salvar();render()}}
+});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+document.getElementById('fT').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('tN'),d=document.getElementById('tD');S.tarefas.push({id:uid(),t:n.value.trim(),d:d.value||'',ok:0});n.value='';d.value='';salvar();render()});
+document.getElementById('fL').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('lN'),p=document.getElementById('lP');S.livros.push({id:uid(),titulo:n.value.trim(),total:+p.value||0,atual:0});n.value='';p.value='';salvar();render()});
+
+document.getElementById('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='ferias-'+HJ+'.json';a.click()};
+document.getElementById('imp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(d.habitos){S=d;salvar();render()}}).catch(()=>alert('Arquivo inválido'))};
+try{const l=JSON.parse(localStorage.getItem('ferias')||'null');if(l&&l.habitos)S=l}catch(e){}
+if(!S.tarefas.length&&!S.livros.length){const T=[['2026-12-12','Testar o atalho novo do Prumo','Prumo'],['2026-12-12','E-mail pra coordenação de Economia','Grade'],['2026-12-13','Entrar no grupo do Negotiatus','NegTeam'],['2026-12-15','Ler MROSC arts. 63 a 72','Prumo'],['2026-12-19','Entrar no grupo do Meeting','NegTeam'],['2026-12-19','Candidatura a vice (opcional)','NegTeam'],['2026-12-19','Mandar horários pra grade 2027.1','Grade'],['2026-12-20','Terminar A Peste','Leitura'],['2026-12-22','Testar foto da nota no Prumo','Prumo'],['2026-12-29','Ler Decreto DF 37.843/2016','Prumo'],['2026-12-31','Perguntar na SAA sobre turma de verão','Grade'],['2027-01-22','CPR: ler o caso','NegTeam'],['2027-02-10','Meeting: confirmar inscrição','NegTeam']];S.tarefas=T.map((t,i)=>({id:'t'+i,d:t[0],t:t[1],g:t[2],ok:0}));S.livros=[{id:'peste',titulo:'A Peste',autor:'Albert Camus',total:300,atual:0}];salvar()}
+render();
+st.textContent='salvo neste celular';
+if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker.js').catch(()=>{});
+}
+</script>
+
+</body></html>
